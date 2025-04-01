@@ -16,7 +16,7 @@ Re-analyze the genome and transcriptome data from wild-type *S. rimosus* and a m
 2. Investigate differential gene expression (RNA-seq).
 3. Assess morphological or regulatory differences that might explain enhanced antibiotic production.
 
-**Key Research Questions**  
+**Research Questions**  
 1. **Genomic Rearrangements**  
    - Did our assembly/analysis confirm the published large-scale deletions or duplications?
 2. **Gene Expression Patterns**  
@@ -34,21 +34,25 @@ We anticipate:
 - Compressed raw data files are 13 GB.
 - Up to 30+ GB total storage usage when uncompressed, plus intermediate files (e.g., assemblies, alignments).
 
-## 4. Planned Analyses and Workflow
+## 4. Project Organisation
+
+
+
+## 5. Planned Analyses and Workflow
 
 Below is the plan for the analyses with the goal and programs.
 
-### 4.1 Read Quality Control
+### 5.1 Read Quality Control
 - **Tools**: `FastQC`
 - **Goal**: Check the quality of the raw data
 - **Estimated Time**: ~15 minutes
 
-### 4.2 Read Trimming/Preprocessing
+### 5.2 Read Trimming/Preprocessing
 - **Tools**: `Trimmomatic` (short reads) and `Porechop` (long reads)
 - **Goal**: Remove adapters, low-quality bases
 - **Estimated Time**: 1.5h for long reads, 15 min for short reads
 
-### 4.3 Genome Assembly and Assembly Evaluation
+### 5.3 Genome Assembly and Assembly Evaluation
 1. **Assembly**
    - **Tools**: `Flye`and `Pilon`
    - **Goal**: Reconstruct the *S. rimosus* genome for each strain
@@ -58,12 +62,12 @@ Below is the plan for the analyses with the goal and programs.
    - **Goal**: Evaluate our assembly outputs
    - **Time**: 5-10min
 
-### 4.4 Annotation
+### 5.4 Annotation
 - **Tools**: `Prokka` and `eggNOGmapper`
 - **Goal**: Identify genes, including those in oxytetracycline cluster
 - **Estimated Time**: 10min (`Prokka`), 13h (`eggNOGmapper`)
 
-### 4.5 Mapping and Expression Analysis
+### 5.5 Mapping and Expression Analysis
 1. **Alignment**
    - **Tools**: `BWA`
    - **Goal**: Align the sequences to reference genome
@@ -77,7 +81,7 @@ Below is the plan for the analyses with the goal and programs.
    - **Goal**: Check for large differences or confirm the presence/absence of specific genes in the hyperproducer
    - **Time**: 1min
 
-## Deadlines
+## 6. Deadlines
 
 Below is a plan for when different analyses has to be done to be able to finish in time.
 
