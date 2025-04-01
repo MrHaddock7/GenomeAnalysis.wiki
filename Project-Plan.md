@@ -47,7 +47,6 @@ Below is the plan for the analyses with the goal and programs.
 - **Tools**: `Trimmomatic` (short reads) and `Porechop` (long reads)
 - **Goal**: Remove adapters, low-quality bases
 - **Estimated Time**: 1.5h for long reads, 15 min for short reads
-- **Deadline**: 07-04-2025
 
 ### 4.3 Genome Assembly and Assembly Evaluation
 1. **Assembly**
