@@ -36,7 +36,7 @@ We anticipate:
 
 ## 4. Planned Analyses and Workflow
 
-Below is the plan for the analyses with deadlines.
+Below is the plan for the analyses with the goal and programs.
 
 ### 4.1 Read Quality Control
 - **Tools**: `FastQC`
