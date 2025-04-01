@@ -36,7 +36,11 @@ We anticipate:
 
 ## 4. Project Organisation
 
+- **Metadata**: It is a good idea to keep metadata. This is do document what the data means. It should be well structured and understandable to read. The metadata for the reads were obtained from ncbi.
 
+- **Structure**: There should be a clear structure in the working directory. Scripts, output files and data are kept in different directories. 
+
+- **File Naming**: The file naming should be clear. The convention I will use for output directories are dd-mm_analysis_informative-name-of-sample.
 
 ## 5. Planned Analyses and Workflow
 
