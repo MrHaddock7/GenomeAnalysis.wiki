@@ -7,3 +7,5 @@ Today I have created a first draft of my project plan and started looking at the
 
 ## `01-04-2025`
 Today I started with quality control for my sequences. For my short reads DNA sequences (Illumina), I got that the forward strand is of much better quality than the backward strand. Did the same analysis for the RNA sequences. It doesn't look like the reads were that good.
+
+I did also did preprocessing for the DNA long reads with the use of porechop. 
