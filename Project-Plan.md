@@ -28,7 +28,7 @@ Re-analyze the genome and transcriptome data from wild-type *S. rimosus* and a m
 - **RNA-seq** reads for both wild-type and mutant (used for differential expression).
 - **Metadata** for documentation of the data, for example, where the data came from and what the columns mean.
 
-We anticipate:
+Total file size estimations:
 - Raw data files are about 5 GB.
 - Up to 30+ GB total storage usage with uncompressed raw data and intermediate files (e.g., assemblies, alignments).
 
