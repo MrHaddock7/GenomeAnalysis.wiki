@@ -106,3 +106,8 @@ Below is a plan for when different analyses has to be done to be able to finish 
 `20-05-2025` **DE analysis**
 
 `23-05-2025` **Finish wiki**
+
+## 7. Refrences
+
+Beganovic S, Rückert-Reed C, Sucipto H, Shu W, Gläser L, Patschkowski T, Struck B, Kalinowski J, Luzhetskyy A, Wittmann C. 2023. Systems biology of industrial oxytetracycline production in Streptomyces rimosus: the secrets of a mutagenized hyperproducer. Microbial Cell Factories 22: 222.
+
