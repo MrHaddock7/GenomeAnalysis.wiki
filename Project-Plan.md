@@ -1,11 +1,11 @@
 # Project Plan: Re-analysis of *Streptomyces rimosus* (Paper 2)
 
 ## 1. Introduction
-In **Paper 2, “Systems biology of industrial oxytetracycline production in *Streptomyces rimosus*: the secrets of a mutagenized hyperproducer” (Beganovic *et al*., 2023)**, the authors investigate why a particular mutagenized strain (*S. rimosus* HP126) significantly outperforms the wild-type in producing oxytetracycline, which is an important antibiotic. To understand this hyperproducer, they apply **multiomics** techniques.
+In **Paper 2, “Systems biology of industrial oxytetracycline production in *Streptomyces rimosus*: the secrets of a mutagenized hyperproducer” (Beganovic *et al*., 2023)**, the authors investigate why a particular mutagenized strain (*S. rimosus* HP126) significantly outperforms the wild-type (*S. rimosus* R7) in producing oxytetracycline, which is an important antibiotic. To understand this hyperproducer, they apply **multiomics** techniques.
 
-Overall, Beganovic *et. al* concluded that the hyperproducers mutations relative to the wild-type where effecting the metabolic pathway of the production of oxytetracycline, and not mutations in the oxytetracycline gene cluster. They found that the precursors for this cluster were upregulated, while competing genes were downregulated, leading to an increase in production of the antibiotic.
+Overall, Beganovic *et. al* concluded that the hyperproducers mutations relative to the wild-type were affecting the metabolic pathway of the production of oxytetracycline, and not mutations in the oxytetracycline gene cluster. They found that the precursors for this cluster were upregulated, while competing genes were downregulated, leading to an increase in the production of the antibiotic.
 
-Our project will **re-analyze** the raw sequencing data from Beganovic *et. al*, 2023. Specifically, we will replicate (to an extent) steps such as genome assembly and evaluation, trimming, annotation, and any comparative genomics to confirm the major rearrangements and expression shifts that drive enhanced oxytetracycline yields in *S. rimosus* HP126. We will also count and map RNA-seq reads, aswell as do synteny comparisons with the wild-type genome. 
+Our project will **re-analyze** the raw sequencing data from Beganovic *et. al*, 2023. Specifically, we will replicate (to an extent) steps such as genome assembly and evaluation, trimming, annotation, and any comparative genomics to confirm the major rearrangements and expression shifts that drive enhanced oxytetracycline yields in *S. rimosus* HP126. We will also count and map RNA-seq reads, as well as do synteny comparisons with the wild-type genome. 
 
 
 ## 2. Aim and Research Questions
@@ -14,15 +14,13 @@ Our project will **re-analyze** the raw sequencing data from Beganovic *et. al*,
 Re-analyze the genome and transcriptome data from wild-type *S. rimosus* and a mutagenized hyperproducer strain to:
 1. Evaluate how the genome assembly compares to the references wild-type (e.g. synteny).
 2. Investigate differential gene expression (RNA-seq).
-3. Assess morphological or regulatory differences that might explain enhanced antibiotic production.
+3. Assess regulatory differences that might explain enhanced antibiotic production.
 
 **Research Questions**  
 1. **Genomic Rearrangements**  
    - Did our assembly/analysis confirm the published large-scale deletions or duplications?
 2. **Gene Expression Patterns**  
    - Which biosynthetic cluster genes show up/downregulation in the hyperproducer relative to the wild-type?
-3. **Metabolic Insights**  
-   - Are genes affecting CoA metabolism or morphological development changed in expression?
 
 ## 3. Data Description
 
@@ -31,16 +29,16 @@ Re-analyze the genome and transcriptome data from wild-type *S. rimosus* and a m
 - **Metadata** for documentation of the data, for example, where the data came from and what the columns mean.
 
 We anticipate:
-- Compressed raw data files are 13 GB.
-- Up to 30+ GB total storage usage when uncompressed, plus intermediate files (e.g., assemblies, alignments).
+- Raw data files are about 5 GB.
+- Up to 30+ GB total storage usage with uncompressed raw data and intermediate files (e.g., assemblies, alignments).
 
 ## 4. Project Organisation
 
-- **Metadata**: It is a good idea to keep metadata. This is do document what the data means. It should be well structured and understandable to read. The metadata for the reads were obtained from ncbi.
+- **Metadata**: We will keep metadata together with its corresponding data. This is to document what the data means. It should be well-structured and understandable to read. The metadata for the reads was obtained from NCBI.
 
-- **Structure**: There should be a clear structure in the working directory. Scripts, output files and data are kept in different directories. 
+- **Structure**: There should be a clear structure in the working directory. Scripts, output files and data are kept in different directories named appropriately. 
 
-- **File Naming**: The file naming should be clear. The convention I will use for output directories are dd-mm_analysis_informative-name-of-sample.
+- **File Naming**: The file naming should be clear. The convention I will use for output directories is dd-mm_analysis_informative-name-of-sample.
 
 ## 5. Planned Analyses and Workflow
 
