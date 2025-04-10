@@ -13,8 +13,8 @@ Explanation of code:
 
 ### Results
 
-<img width="450" alt="bild" src="https://github.com/user-attachments/assets/ac4e731c-07ad-4c51-87b9-8b823fac6ba3" /> 
-<img width="450" alt="bild" src="https://github.com/user-attachments/assets/a3cf68a7-88e2-4a8f-a580-d9cb0a69f513" />
+<img width="400" alt="bild" src="https://github.com/user-attachments/assets/ac4e731c-07ad-4c51-87b9-8b823fac6ba3" /> 
+<img width="400" alt="bild" src="https://github.com/user-attachments/assets/a3cf68a7-88e2-4a8f-a580-d9cb0a69f513" />
 
 The pictures above show the per-base quality from the analyses of the hyper-producer (HP126) forward and backwards strands. We can see that the forward strand (left) has better quality than the backward strand (right). This is a recurring event for the other two strands as well (wild-type R7 & exclusion of antibiotic-producing cluster DV3).
 
@@ -63,13 +63,13 @@ Explanation of code:
 * `--format` output format
 * `--threads` amount of threads used
 
-<img width="450" alt="bild" src="https://github.com/user-attachments/assets/4d524364-158c-4ef3-a898-c82c6e45b553" /> 
-<img width="450" alt="bild" src="https://github.com/user-attachments/assets/3457eab6-a360-4eea-958e-b93c1da90230" />
+<img width="400" alt="bild" src="https://github.com/user-attachments/assets/4d524364-158c-4ef3-a898-c82c6e45b553" /> 
+<img width="400" alt="bild" src="https://github.com/user-attachments/assets/3457eab6-a360-4eea-958e-b93c1da90230" />
 
 We can see that after the trimming we got better quality of our per base sequence quality. We can also see that we got a more stable per-base sequence content graph for the start and end of the sequence. This is due to the removal of the adapters in the reads.
 
-<img width="450" alt="bild" src="https://github.com/user-attachments/assets/0bf75084-d334-4b4e-89e7-205fed2565d2" /> 
-<img width="450" alt="bild" src="https://github.com/user-attachments/assets/226fa7b8-f383-435e-a0a4-b594d410dca4" />
+<img width="400" alt="bild" src="https://github.com/user-attachments/assets/0bf75084-d334-4b4e-89e7-205fed2565d2" /> 
+<img width="400" alt="bild" src="https://github.com/user-attachments/assets/226fa7b8-f383-435e-a0a4-b594d410dca4" />
 
 
  
