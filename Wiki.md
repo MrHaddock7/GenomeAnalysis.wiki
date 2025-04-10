@@ -1,1 +1,75 @@
-Welcome to the GenomeAnalysis wiki!
+# Genome Analysis Wiki
+
+## Quality control and trimming
+
+The first step of the analysis was to do a quality check of our reads. We do this to see how good our reads are so we have something to compare to when we trim our reads. We did this by using `FastQC`.
+
+```fastqc -o $OUTPUT --threads 2 "${INPUT_PATH}SRR244130${i}_1.fastq.gz" "${INPUT_PATH}SRR244130${i}_2.fastq.gz"```
+
+Explanation of code:
+
+* `-o` provides the output
+* `--threads` provides the amount of cores `FastQC` can use
+
+### Results
+
+<img width="450" alt="bild" src="https://github.com/user-attachments/assets/ac4e731c-07ad-4c51-87b9-8b823fac6ba3" /> 
+<img width="450" alt="bild" src="https://github.com/user-attachments/assets/a3cf68a7-88e2-4a8f-a580-d9cb0a69f513" />
+
+The pictures above show the per-base quality from the analyses of the hyper-producer (HP126) forward and backwards strands. We can see that the forward strand (left) has better quality than the backward strand (right). This is a recurring event for the other two strands as well (wild-type R7 & exclusion of antibiotic-producing cluster DV3).
+
+For the RNA strands, we got very good values of the per-base quality, but we got much worse results in for example the per-base sequence quality and per sequence GC content.
+
+<img width="550" alt="bild" src="https://github.com/user-attachments/assets/b49414bc-400c-4e78-a303-a95bced10075" />
+
+This is not uncommon for RNA as library preparation and sequencing methods often introduce biases such as residual adapter sequences or inherent characteristics of poly(A) tails, which may lead to a slight spike in specific nucleotides even after trimming.
+
+
+## Trimming
+
+### Short-reads
+
+Before the assembly of the strands, we will have to process them. We have both short-read DNA strands and RNA strands that were sequenced using Illumina. One of the things that we need to do when preprocessing the reads will then be to trim of the adapters as we don't want to have these sequences added to our final assembly. 
+
+For his purpose, we use `Trimmomatic` to help with the preprocess of our short-read DNA sequences and our RNA-reads.
+
+For the DNA short-read preprocess:
+```
+trimmomatic PE -threads 12 -phred33 input/files/ output/files/ ILLUMINACLIP:/path/to/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:150
+```
+Explanation of code:
+* `PE` informs `Trimmomatic` that we have pair-end reads
+* `-threads` dictates the amount of cores `Trimmomatic` can use
+* `-phred33` convert quality scores to Phred-33
+* `ILLUMINACLIP:` provides the path to the adapters
+* `LEADING` cuts bases off the start of a read, if below a threshold quality
+* `TRAILING` cuts bases off the end of a read, if below a threshold quality
+* `SLIDINGWINDOW` performs sliding window trimming, cutting once the average quality within the window falls below a threshold.
+* `MINLEN` drops an entire read if it is below a specified length
+
+We did the same for the RNA seq with the difference of the `MINLEN` parameter as the length of the RNA sequences is much shorter (~36-75 bases). We then set the `MINLEN` to 36 instead. We also changed the `TRAILING` to 3 as the first quality check didn't show poor quality in either end.
+
+### Longread
+
+For the long-read DNA strands, we need to use a different tool as it uses Nanopore for its sequencing instead of Illumina. We had to instead use porechop that trim the adapters from the Nanopore read.
+
+```
+porechop -i "SRR24413072.fastq" -o "${OUTPUT}/01-04-DNA_longread_72trimmed.fastq.gz" --format fastq.gz --threads 4
+```
+
+Explanation of code:
+* `-i` input file
+* `-o` output file
+* `--format` output format
+* `--threads` amount of threads used
+
+<img width="450" alt="bild" src="https://github.com/user-attachments/assets/4d524364-158c-4ef3-a898-c82c6e45b553" /> 
+<img width="450" alt="bild" src="https://github.com/user-attachments/assets/3457eab6-a360-4eea-958e-b93c1da90230" />
+
+We can see that after the trimming we got better quality of our per base sequence quality. We can also see that we got a more stable per-base sequence content graph for the start and end of the sequence. This is due to the removal of the adapters in the reads.
+
+<img width="450" alt="bild" src="https://github.com/user-attachments/assets/0bf75084-d334-4b4e-89e7-205fed2565d2" /> 
+<img width="450" alt="bild" src="https://github.com/user-attachments/assets/226fa7b8-f383-435e-a0a4-b594d410dca4" />
+
+
+ 
