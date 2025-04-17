@@ -71,5 +71,31 @@ We can see that after the trimming we got better quality of our per base sequenc
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/0bf75084-d334-4b4e-89e7-205fed2565d2" /> 
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/226fa7b8-f383-435e-a0a4-b594d410dca4" />
 
+## DNA Assembly
 
- 
+### Assembly and Evaluation
+
+For the DNA assembly of the assembly of the long read DNA sequences, we used the program `Flye`. `Flye`is a *de novo* assembler for longreads, so here we are using our nanopore reads. 
+
+From `Flye`, we get a number of files, but most importantly, we get an output assembly.fasta file. We input this file into our evaluation program, `Quast` to check how well they where assembled. We did this by using the following command:
+
+```
+python '/sw/bioinfo/quast/5.0.2/rackham/bin/quast.py' -o "${OUTPUT}/R7" -r "${REFRENCE_PATH}/R7_genome.fasta" -t 2 "${INPUT_PATH}/R7/assembly.fasta"
+```
+
+* `python '/sw/bioinfo/quast/5.0.2/rackham/bin/quast.py'` is the python execution and the path to the quast.py file.
+* `-o` Output directory
+* `-r` Refrence genome that we use to evaluate the assembly
+* `-t` How many threads it should use
+
+### Results from Quast
+
+We got good results from all three assemblies. The main points we look at are **Contigs**, **Largest contig** and **N50/L50**. We would also want to look at genome completeness and base-level correctness (indels). 
+
+| **Genome** | **Contigs** | **Largest Contig** | **N50** | **L50** | **Genome Fraction (%)** | **Indels/100kbp** |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| DV3 | 4 | 7 Mb | 7 Mb | 1 | 80.838 | 56.01 |
+| HP126 | 4 | 6.99 Mb | 6.99 Mb | 1 | 90.953 | 60.46 |
+| R7 | 2 | 9.36 Mb | 9.36 Mb | 1 | 99.930 | 61.87 |
+
+We can see that we get very good results from this assembly with few contigs that we have one very large one, being our bacterial chromosome while the other smaller ones could be something like plasmids. Both **N50** and **L50** show good values indicating that we have had a good assembly. We do have a pretty high amount of indels per 100kbs. To be able to hopefully lower these values, we will polish our assembly with our shortreads.
