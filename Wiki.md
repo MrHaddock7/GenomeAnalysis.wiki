@@ -99,3 +99,9 @@ We got good results from all three assemblies. The main points we look at are **
 | R7 | 2 | 9.36 Mb | 9.36 Mb | 1 | 99.930 | 61.87 |
 
 We can see that we get very good results from this assembly with few contigs that we have one very large one, being our bacterial chromosome while the other smaller ones could be something like plasmids. Both **N50** and **L50** show good values indicating that we have had a good assembly. We do have a pretty high amount of indels per 100kbs. To be able to hopefully lower these values, we will polish our assembly with our shortreads.
+
+### Polishing
+
+For the polishing of the assembly, we use the Illumina reads that we trimmed earlier. For the whole process, we use three programs, `BWA`, `Samtools` and `Pilon`. 
+
+`BWA` is a software package that is used to 
