@@ -104,4 +104,64 @@ We can see that we get very good results from this assembly with few contigs tha
 
 For the polishing of the assembly, we use the Illumina reads that we trimmed earlier. For the whole process, we use three programs, `BWA`, `Samtools` and `Pilon`. 
 
-`BWA` is a software package that is used to 
+`BWA` is a software package that is used to map DNA sequences to a reference genome. In our case, we will map our Illumina reads to our assembled nanopore sequence to try and decrease the amount of indels. First, we index our nanopore assemblies:
+
+```
+bwa index sample_assembly_flye.fasta
+```
+
+We do this so when we map later, `BWA` will be more efficient when searching for alignment. We then take our high‑accuracy short reads and try to align them to our draft contigs, producing a SAM file using the command:
+
+```
+bwa mem -t 5 sample_assembly_flye.fasta shortread_dna_sample_1.trimmed.fastq.gz shortread_dna_sample_2.trimmed.fastq.gz > sample.paired.sam
+
+```
+
+We do this so `Pilon` know where each Illumina base “falls” on our nanopore assembly to be able to spot errors. Our output from this is a SAM file. SAM is a human readable file format which is slower than its 'sibling', BAM file. A BAM file is a SAM file written to binary, leading to a more compressed file which will make the next processes more efficient. We do this with the command:
+
+```
+samtools view -bSh sample.paired.sam > *sample*.paired.unsorted.bam
+```
+
+* `-b` writes to binary
+* `-S` auto detects the input format
+* `-h`preserves the headers
+
+After this, we sort the BAM file. We do this so our alignments appears in ascending genomic order. We do this as `Pilon` expects our reads to be sorted by position so it doesn't have to scan the whole file when jumping between any locus. We do this by using the following command:
+
+```
+samtools sort sample.unpaired.sorted.bam -o *sample*.paired.sorted.bam
+```
+
+We then index our BAM file for more efficient use of `Pilon`. This will create an .bai file that is companion file to our BAM files.
+
+```
+samtools index sample.paired.sorted.bam
+```
+
+Lastly, we use `Pilon` to try and improve our assemblies. We did this with the following command:
+
+```
+java -jar "${PILON_HOME}/pilon.jar" \
+ --threads 5 \
+ --genome sample_assembly_flye.fasta \
+ --frags sample.paired.sorted.bam \
+ --outdir /output/path \
+ --output sample_pilon \
+ --changes
+```
+
+* `--genome` is our nanopore assembly that we want to polish
+* `--frags` is our BAM file we fixed before
+* `--outdir` output directory
+* `--changes` creates a human-readable log of all of the changes that was done
+
+### Results from polishing
+
+After we polished our nanopore assembly, we used `Quast` again to see if we got any improvements. We saw an big decrease in the amount of indels per 100kbs which makes these very good assemblies. 
+
+| **Sample** | **Pre Polishing Indels/kbs** | **Post Polishing Indels/kbs** |
+| :---: | :---: | :---: |
+| DV3 | 56.01 | 8.60 |
+| HP126 | 60.46 | 3.39 |
+| R7 | 61.87 | 0.65 |
