@@ -27,10 +27,33 @@ Read preprocessing is when we prepare our reads for assembly. This includes trim
 
 We run our quality checks with FastQC. The first thing we usually look at is the quality scores for the reads. They are represented with a barplot which shows the scores for the different positions. For a OK read, we want our scores above Q20. 
 
-We also look at the Per base sequence content. If the plot is way to jumpy, we know something probably is wrong. 
+We also look at the per base sequence content. If the plot is way to jumpy, we know something probably is wrong. 
 
 Lastly, we want to look at the adapter content of the reads, especially after trimming to see if we got rid of the adapters.
 
 ### Grade 5
 
-* ****
+* **How is the quality of your data?**
+
+The quality of my data is not the best. We have that the base quality is under 20Q for some intervals in the sequences. This is both for the Illumina and Nanopore reads.
+
+* **How important is read preprocessing for downstream analyses and why?**
+
+Preprocessing is very important to be able to come to correct conclusions in later analyses. For example, if we leave the adapters on, we would get faulty data when comparing the sequences with annotated ones as these would differ, but not in a meaningful way. It is also a possibility that faulty reads would be used in further analyses, even if that have a low quality score. This would lead to messy data that would be hard to draw conclusions from. 
+
+* **What can generate the “fails” in FastQC that you observe in your data? Can
+these cause any problems during subsequent analyses?**
+
+As explained above, some faults could be due to the adapters being read. We could also have contaminations in our raw data that would lead to problems as explained above. 
+
+## Reads Preprocessing
+
+### Grade 5
+
+* **How many reads have been discarded after trimming?**
+
+For the shortread DNA sequences, around 250 000 - 335 000 reads was discarded depending on the strain
+
+For the RNA sequences, around 850 000 - 1 125 000 reads was discarded
+
+For the long-read DNA sequences, around 200 - 420 reads was discarded
