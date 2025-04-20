@@ -56,4 +56,4 @@ For the shortread DNA sequences, around 250 000 - 335 000 reads was discarded de
 
 For the RNA sequences, around 850 000 - 1 125 000 reads was discarded
 
-For the long-read DNA sequences, around 200 - 420 reads was discarded
+For the long-read DNA sequences, around 200 - 420 reads was added according to the FastQC report. This could be due to `Porechop`cutting the adapters and not discarding these but counted them as their own reads.
