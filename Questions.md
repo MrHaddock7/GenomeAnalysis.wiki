@@ -57,3 +57,15 @@ For the shortread DNA sequences, around 250 000 - 335 000 reads was discarded de
 For the RNA sequences, around 850 000 - 1 125 000 reads was discarded
 
 For the long-read DNA sequences, around 200 - 420 reads was added according to the FastQC report. This could be due to `Porechop`cutting the adapters and not discarding these but counted them as their own reads.
+
+* **How can this affect your future analyses and results?**
+
+When we have fewer reads to use, we may get worse overall quality due to insufficient data for some parts of the genome. This could in turn lead to us having more contigs than if we would have more reads. But the reads that was discarded was discarded for a reason. We will get a better quality assembly and thus better quality analysis further down the road. 
+
+* **How is the quality of your data after trimming?**
+
+The quality of the data was significantly better. We got better quality scores for the reads. All of the quality scores were above Q20.
+
+* **What quality threshold did you choose for the leading/trailing/slidingwindow
+parameters, and why?**
+
