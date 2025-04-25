@@ -69,3 +69,4 @@ The quality of the data was significantly better. We got better quality scores f
 * **What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?**
 
+For the DNA trimming, I chose `LEADING: 3` `TRAILING: 20` `SLIDINGWINDOW: 4:20`. 
