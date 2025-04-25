@@ -165,3 +165,31 @@ After we polished our nanopore assembly, we used `Quast` again to see if we got 
 | DV3 | 56.01 | 8.60 |
 | HP126 | 60.46 | 3.39 |
 | R7 | 61.87 | 0.65 |
+
+## Annotation
+
+Now when we have done our genome assembly for the different samples, it is important to do annotation on our assemblies. We do this to make it easier to compare them against eachother in the further steps. The software we used was `Prokka`.
+
+```
+prokka --cpus 5 --outdir "${OUTPUT}/sample" --prefix "Sample" --kingdom Bacteria "${INPUT_PATH}/sample_pilon.fasta" 
+```
+* `--cpus`: The amount of threads to be used
+* `--outdir`: Sets the output directory
+* `--prefix: Sets the naming of the output files 
+* `--kingdom`: Choose either bacteria or archea 
+
+
+
+### Results
+
+The outputs showed similar results as the paper showed for the CDS content. 
+
+| **Sample** | **Prokka CDS output** | **Paper CDS (coverage adjusted)** | **Paper CDS** |
+| :---: | :---: | :---: | :---: |
+| R7 | 8411 | 8163 | 8263 |
+| HP126 | 7638 | 7510 | 8163 |
+| DV3 | 8163 | 7415 | 9077 |
+
+During the analysis of the `Prokka` outputs, we could not just read the amount of CDS it found and compare it to the paper, but we needed to firstly account for the difference in coverage. We took the coding sequences and divided it with the coverage percentage. We could then multiply this value with our coverage to get a better representation of the expected CDS content.
+
+
