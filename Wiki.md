@@ -192,4 +192,34 @@ The outputs showed similar results as the paper showed for the CDS content.
 
 During the analysis of the `Prokka` outputs, we could not just read the amount of CDS it found and compare it to the paper, but we needed to firstly account for the difference in coverage. We took the coding sequences and divided it with the coverage percentage. We could then multiply this value with our coverage to get a better representation of the expected CDS content.
 
+## Differential Expression Analysis
 
+We want to do a differential expression analysis to see what genes are expressed in higher or lower amount between the different samples. We do this to be able to determine what could be the cause of the hyperproducing strain.
+
+The first thing that needs to be done is to map the trimmed RNA reads to our genomes. We do this using `bwa` and `samtools`:
+
+```
+bwa mem -t 5 assembly/DV3_pilon.fasta 02-04-trimomatic_rna/shortread_rna_56_1.trimmed.fastq.gz \
+    02-04-trimomatic_rna/shortread_rna_56_2.trimmed.fastq.gz \
+    | samtools sort -@5 -o DV3/DV3_rep1_rna_map.sorted.bam
+
+    samtools index DV3/DV3_rep1_rna_map.sorted.bam
+```
+
+We input the assembly we did and one of the replicates of the RNA reads. We do this for each of the three replicates and strains. This means that we will get three separate `.bam` files with the RNA mapped to the assembly. We then run this through featureCounts.
+
+```
+featureCounts -T 15 -p -s 2 \
+-a assembly/DV3.gff \
+-t CDS -g ID \
+-o DV3/featureCount_DV3.txt DV3/DV3*.sorted.bam 
+```
+
+* `-p`: Makes sure that featureCounts counts the fragments for paired-end data and not individual reads
+* `-s: It specifies the strand specificity. 2 stands for reverse
+* `-a`: Defines our assembly
+* `-t CDS`: Tells featureCounts to select only features that equals CDS
+* `-g`: Says what to group the reads by
+* `-o`: Output
+
+When running this, we will count the number of times a gene is expressed in the different replicates. We can use this data to see differences in the expression levels between the strains.
