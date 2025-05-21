@@ -48,11 +48,13 @@ Explanation of code:
 
 We did the same for the RNA seq with the difference of the `MINLEN` parameter as the length of the RNA sequences is much shorter (~36-75 bases). We then set the `MINLEN` to 36 instead. We also changed the `TRAILING` to 3 as the first quality check didn't show poor quality on either end.
 
+<img width="550" alt="bild" src="https://github.com/user-attachments/assets/147d55ff-c8e8-4660-a6f1-9fba92e7ed26" />
 
+As we can see in the figure above, we a significantly better quality on our reads. This is true for the whole read, even if the end has worse quality then the start. 
 
 ### Longread
 
-For the long-read DNA strands, we need to use a different tool as it uses Nanopore for its sequencing instead of Illumina. We had to instead use `Porechop` that trim the adapters from the Nanopore read.
+For the long-read DNA strands, we need to use a different tool as it uses Nanopore for its sequencing instead of Illumina. We had to instead use `Porechop` for our trimming. `Porechop` is a tool developed specifically for the preproccesing of Nanopore reads. It looks both in both ends and middle of the reads to try and find adapters. When it finds an adapter, it either cuts it off if it is in either end, or if it finds it in the middle, it will split the read into two. 
 
 ```
 porechop -i "SRR24413072.fastq" -o "${OUTPUT}/01-04-DNA_longread_72trimmed.fastq.gz" --format fastq.gz --threads 4
@@ -67,18 +69,23 @@ Explanation of code:
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/4d524364-158c-4ef3-a898-c82c6e45b553" /> 
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/3457eab6-a360-4eea-958e-b93c1da90230" />
 
-In the pictures above, we can see the result from `FastQC` for the nanopore reads before *(left)* and after *(right)* trimming. We got an overall better per-base quality after trimming our reads. Another observation is that we also got a more stable per-base sequence content graph for the start and end of the sequence. This would be due to the removal of the adapters in the reads.
+In the pictures above, we can see the result from `FastQC` for the Nanopore reads before *(left)* and after *(right)* trimming. We got an overall better per-base quality after trimming our reads. Another observation is that we also got a more stable per-base sequence content graph for the start and end of the sequence. This would be due to the removal of the adapters in the reads.
 
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/0bf75084-d334-4b4e-89e7-205fed2565d2" /> 
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/226fa7b8-f383-435e-a0a4-b594d410dca4" />
 
-## DNA Assembly
+## Genome Assembly
 
 ### Assembly and Evaluation
 
-For the DNA assembly of the assembly of the long read DNA sequences, we used the program `Flye`. `Flye`is a *de novo* assembler for longreads, so here we are using our nanopore reads. 
+We started the genome assembly by assembling the Nanopore reads. For this, we used the program `Flye`. `Flye` is a *de novo* assembler for longread data. We do this for all three genomes.
 
-From `Flye`, we get a number of files, but most importantly, we get an output assembly.fasta file. We input this file into our evaluation program, `Quast` to check how well they where assembled. We did this by using the following command:
+```
+flye --nano-raw "01-04-DNA_longread_66trimmed.fastq.gz" --out-dir "${OUTPUT}/66" --threads 5
+```
+* `--nano-raw`: Use the default parameters for Nanopore reads.
+
+From `Flye`, we get a number of files, but most importantly, we get an output `assembly.fasta` file. We input this file into our evaluation program, `Quast` to check how well they where assembled. We did this by using the following command:
 
 ```
 python '/sw/bioinfo/quast/5.0.2/rackham/bin/quast.py' -o "${OUTPUT}/R7" -r "${REFRENCE_PATH}/R7_genome.fasta" -t 2 "${INPUT_PATH}/R7/assembly.fasta"
@@ -111,14 +118,14 @@ For the polishing of the assembly, we use the Illumina reads that we trimmed ear
 bwa index sample_assembly_flye.fasta
 ```
 
-We do this so when we map later, `BWA` will be more efficient when searching for alignment. We then take our high‑accuracy short reads and try to align them to our draft contigs, producing a SAM file using the command:
+We do this for faster mapping later. `BWA` will be more efficient when searching for alignments. We then take our high‑accuracy short reads and try to align them to our draft contigs, producing a SAM file using the command:
 
 ```
 bwa mem -t 5 sample_assembly_flye.fasta shortread_dna_sample_1.trimmed.fastq.gz shortread_dna_sample_2.trimmed.fastq.gz > sample.paired.sam
 
 ```
 
-We do this so `Pilon` know where each Illumina base “falls” on our nanopore assembly to be able to spot errors. Our output from this is a SAM file. SAM is a human readable file format which is slower than its 'sibling', BAM file. A BAM file is a SAM file written to binary, leading to a more compressed file which will make the next processes more efficient. We do this with the command:
+We do this so `Pilon` know where each Illumina base “falls” on our nanopore assembly to be able to spot errors. Our output from this is a SAM file. SAM is a human readable file format which is slower than its 'sibling', BAM file. A BAM file is a SAM file written to binary, leading to a more compressed file which will make the next processes more efficient, as well as save space. We do this with the command:
 
 ```
 samtools view -bSh sample.paired.sam > *sample*.paired.unsorted.bam
@@ -179,8 +186,6 @@ prokka --cpus 5 --outdir "${OUTPUT}/sample" --prefix "Sample" --kingdom Bacteria
 * `--prefix: Sets the naming of the output files 
 * `--kingdom`: Choose either bacteria or archea 
 
-
-
 ### Results
 
 The outputs showed similar results as the paper showed for the CDS content. 
@@ -193,6 +198,25 @@ The outputs showed similar results as the paper showed for the CDS content.
 
 During the analysis of the `Prokka` outputs, we could not just read the amount of CDS it found and compare it to the paper, but we needed to firstly account for the difference in coverage. We took the coding sequences and divided it with the coverage percentage. We could then multiply this value with our coverage to get a better representation of the expected CDS content.
 
+## Comparative Genomics
+
+For the comparison between R7, HP126 mutant and DV3, a BLAST search was done. We firstly created a manual database from our wild-type genome:
+
+```
+makeblastdb -in R7_pilon.fasta -dbtype nucl -title asm_db -out asm_db
+```
+We then compared HP126 and DV3 to this database:
+
+```
+blastn -query HP126_pilon.fasta -db asm_db -num_threads 8 -outfmt 6 -out HP126_R7_blastn.crunch
+```
+* `-query`: The input file that is to be aligned. 
+* `-db`: The database to align to.
+* `-outfmt`: Define the outformat. 6 represent tabular format.
+
+The output from this was a table of all the blast results. 
+
+
 ## Differential Expression Analysis
 
 We want to do a differential expression analysis to see what genes are expressed in higher or lower amount between the different samples. We do this to be able to determine what could be the cause of the hyperproducing strain.
@@ -200,14 +224,14 @@ We want to do a differential expression analysis to see what genes are expressed
 The first thing that needs to be done is to map the trimmed RNA reads to our genomes. We do this using `bwa` and `samtools`:
 
 ```
-bwa mem -t 5 assembly/DV3_pilon.fasta 02-04-trimomatic_rna/shortread_rna_56_1.trimmed.fastq.gz \
+bwa mem -t 5 assembly/R7_pilon.fasta 02-04-trimomatic_rna/shortread_rna_56_1.trimmed.fastq.gz \
     02-04-trimomatic_rna/shortread_rna_56_2.trimmed.fastq.gz \
     | samtools sort -@5 -o DV3/DV3_rep1_rna_map.sorted.bam
 
     samtools index DV3/DV3_rep1_rna_map.sorted.bam
 ```
 
-We input the assembly we did and one of the replicates of the RNA reads. We do this for each of the three replicates and strains. This means that we will get three separate `.bam` files with the RNA mapped to the assembly. We then run this through featureCounts.
+We input the wild-type (R7) assembly we did and one of the replicates of the RNA reads. We do this for each of the three replicates and strains. This means that we will get three separate `.bam` files with the RNA mapped to the assembly. We then run this through featureCounts. We map our RNA reads to the wild-type assembly because if we would map them to their respective assembly, we would not be able to compare them. Some gene boundaries or contig orders might shift making a comparison impossible. 
 
 ```
 featureCounts -T 15 -p -s 2 \
