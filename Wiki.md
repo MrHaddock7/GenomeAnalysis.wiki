@@ -214,8 +214,16 @@ blastn -query HP126_pilon.fasta -db asm_db -num_threads 8 -outfmt 6 -out HP126_R
 * `-db`: The database to align to.
 * `-outfmt`: Define the outformat. 6 represent tabular format.
 
-The output from this was a table of all the blast results. 
+The output from this was a table of all the blast results. We got a total of 2167 hits for HP126 and 2164 hits for DV3. These hits are not perfect, so we need to filter our results. We filter setting %id >= 99%, sequence length should be longer than 100bp, E-value <= 1e-10 and a bitscore >= 100. After filtering, we got only 48 hits for HP126 and 49 for DV3. Doing this filtering leads to us only looking at large, nearly identical regions between the query and reference. These likely correspond to conserved or syntenic regions. 
 
+For the visualisation of the synteny between the two blasted genomes and wilt-type, we used the Artemis Comparison Tool (ACT). We can see the output from this analysis in the pictures below (HP126 on the left and DV3 on the right). We can see that large parts of the genomes are conserved relative to the wild-type R7. The most notable thing here is the inverted translocation that is present in both HP126 and DV3. 
+
+<img width="600" alt="bild" src="https://github.com/user-attachments/assets/24fcb74f-2b79-4178-a249-1d6ac1e04fc0" />
+<img width="600" alt="bild" src="https://github.com/user-attachments/assets/1b8cc2db-81ca-410a-8cef-039b55c92c6d" />
+
+This inversion and translocation could be a reason for the increase in antibiotic production. The translocation could have resulted in a stronger promoter and thus be upregulated. 
+
+We should also note that we have multiple contigs in the wild-type that is not matched in any mutant. This is probably due to poor assembly of HP126 and DV3 as these had a much lower completeness relative to R7. 
 
 ## Differential Expression Analysis
 
