@@ -218,8 +218,8 @@ The output from this was a table of all the blast results. We got a total of 216
 
 For the visualisation of the synteny between the two blasted genomes and wilt-type, we used the Artemis Comparison Tool (ACT). We can see the output from this analysis in the pictures below (HP126 on the left and DV3 on the right). We can see that large parts of the genomes are conserved relative to the wild-type R7. The most notable thing here is the inverted translocation that is present in both HP126 and DV3. 
 
-<img width="600" alt="bild" src="https://github.com/user-attachments/assets/24fcb74f-2b79-4178-a249-1d6ac1e04fc0" />
-<img width="600" alt="bild" src="https://github.com/user-attachments/assets/1b8cc2db-81ca-410a-8cef-039b55c92c6d" />
+<img width="550" alt="bild" src="https://github.com/user-attachments/assets/24fcb74f-2b79-4178-a249-1d6ac1e04fc0" />
+<img width="550" alt="bild" src="https://github.com/user-attachments/assets/1b8cc2db-81ca-410a-8cef-039b55c92c6d" />
 
 This inversion and translocation could be a reason for the increase in antibiotic production. The translocation could have resulted in a stronger promoter and thus be upregulated. 
 
