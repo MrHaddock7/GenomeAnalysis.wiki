@@ -218,8 +218,10 @@ The output from this was a table of all the blast results. We got a total of 216
 
 For the visualisation of the synteny between the two blasted genomes and wilt-type, we used the Artemis Comparison Tool (ACT). We can see the output from this analysis in the pictures below (HP126 on the left and DV3 on the right). We can see that large parts of the genomes are conserved relative to the wild-type R7. The most notable thing here is the inverted translocation that is present in both HP126 and DV3. 
 
+
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/24fcb74f-2b79-4178-a249-1d6ac1e04fc0" />
 <img width="400" alt="bild" src="https://github.com/user-attachments/assets/1b8cc2db-81ca-410a-8cef-039b55c92c6d" />
+
 
 This inversion and translocation could be a reason for the increase in antibiotic production. The translocation could have resulted in a stronger promoter and thus be upregulated. 
 
@@ -255,4 +257,20 @@ featureCounts -T 15 -p -s 2 \
 * `-g`: Says what to group the reads by
 * `-o`: Output
 
-When running this, we will count the number of times a gene is expressed in the different replicates. We can use this data to see differences in the expression levels between the strains.
+When running this, we will count the number of times a gene is expressed in the different replicates. We can use this data to see differences in the expression levels between the strains. Firstly, we had to preprocess the data. We merged the outputs from all of the different `featureCounts` outputs into a matrix. 
+
+To be able to analyze the differences in the expression between R7 and HP126, as well as R7 and DV3, a heatmap was created showing the top 20 differentially expressed genes. The genes were filters and sorted according to the difference in expression, as well as the p-value. In the figure, we can clearly see what genes were upregulated and which ones were downregulated for the respective strains.
+
+<img width="550" alt="bild" src="https://github.com/user-attachments/assets/31953cba-bae2-40d2-b6d5-35b84a862ade" />
+<img width="550" alt="bild" src="https://github.com/user-attachments/assets/18ec6a9c-3344-43fb-ad3a-d3f3447e8611" />
+
+To be able to see what these genes are, we need to refer to our R7 `prokka` output, as this will have our gene id's and what they corresponds to. Some of the upregulated genes in HP126 are Alkaline phosphatase D, ATP-dependent RNA helicase DeaD, N-acetylglucosamine repressor and Renalase which could be the cause for the ramped-up production of the antibiotic. Some of the downregulated genes were D-inositol-3-phosphate glycosyltransferase and ATP-dependent DNA helicase RecG. The downregulation of these genes might slow down other metabolic pathways that takes energy from antibiotic production. The same could be said about the expressions in R7 v DV3. We can't find hard evidence of what exactly is the cause of the increased production. 
+
+We didn't find any genes that were mentioned in the article. When searching for genes in the `prokka` output containing the keyword Oxytetracycline, we only got three results, where none had any statistical significance or up/down regulation. 
+
+Lastly, we created a PCA plot on the DE data. We can see for both plots of R7 v HP126 and R7 v DV3, we have a clear separation between the two. This means that there is a clear difference in the gene expression between R7 and the mutants. This strengthens it more that we have 97% and 92% respectively for PC1. 
+
+![PCA_DV3_R7](https://github.com/user-attachments/assets/47969e4c-4ba0-4e11-91e0-e46e2f6135d0)
+![PCA_HP126_R7](https://github.com/user-attachments/assets/f3305530-7913-4764-863c-2cb4a88521a1)
+
+
