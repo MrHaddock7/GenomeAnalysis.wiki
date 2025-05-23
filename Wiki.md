@@ -257,7 +257,7 @@ featureCounts -T 15 -p -s 2 \
 * `-g`: Says what to group the reads by
 * `-o`: Output
 
-When running this, we will count the number of times a gene is expressed in the different replicates. We can use this data to see differences in the expression levels between the strains. Firstly, we had to preprocess the data. We merged the outputs from all of the different `featureCounts` outputs into a matrix. 
+When running this, we will count the number of times a gene is expressed in the different replicates. We can use this data to see differences in the expression levels between the strains. 
 
 To be able to analyze the differences in the expression between R7 and HP126, as well as R7 and DV3, a heatmap was created showing the top 20 differentially expressed genes. The genes were filters and sorted according to the difference in expression, as well as the p-value. In the figure, we can clearly see what genes were upregulated and which ones were downregulated for the respective strains.
 
